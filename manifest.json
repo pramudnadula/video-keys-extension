@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Video Keys",
+  "version": "1.0.0",
+  "description": "Keyboard controls for any web video: play/pause, seek ±10s, volume, mute, speed, fullscreen.",
+  "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Video Keys: click to turn ON/OFF" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start"
+    }
+  ]
+}
