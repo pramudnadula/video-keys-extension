@@ -1,0 +1,37 @@
+/* "Pseudo fullscreen": used inside an iframe while the page has put that iframe fullscreen,
+   so the video stretches to fill the whole screen. */
+.vkc-pseudo-fs {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  z-index: 2147483646 !important;
+  background: #000 !important;
+}
+.vkc-pseudo-fs video,
+video.vkc-pseudo-fs {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+.vkc-osd {
+  position: fixed;
+  z-index: 2147483647;
+  pointer-events: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font: 600 18px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.25s;
+  opacity: 0;
+  white-space: nowrap;
+}
+.vkc-osd.vkc-show {
+  opacity: 1;
+}
