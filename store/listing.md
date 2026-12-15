@@ -26,6 +26,7 @@ SHORTCUTS (all can be changed)
 • Space or K: play / pause
 • → or L: skip forward 10 seconds
 • ← or J: skip back 10 seconds
+• Option/Alt + ← or →: long skip, 1 minute by default
 • ↑ / ↓: volume up / down
 • M: mute / unmute
 • F: fullscreen
@@ -35,7 +36,7 @@ SHORTCUTS (all can be changed)
 FEATURES
 • Works on any site with an HTML5 video, including players inside iframes. No need to click the player first.
 • Small on-screen messages show what happened, like "⏩ +10s 12:34" or "🔊 80%".
-• Settings page: choose the skip time (5–60 seconds) and volume step, and change or add any shortcut key.
+• Settings page: set any skip time and long-skip time (1 second to 1 hour), the volume step, and change or add any shortcut key.
 • Turn it off for a single site in one click from the toolbar popup. An "OFF" badge shows where it's off.
 • Ignores your key presses while you type in search boxes and forms.
 • Light and dark mode. Settings sync across your Chrome browsers.

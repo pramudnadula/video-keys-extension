@@ -25,22 +25,52 @@
     $(id).addEventListener("change", (e) => save({ [id]: e.target.checked }));
   }
 
+  // Segmented pickers. Numeric ones also have a "custom seconds" box next to them.
   function bindSegmented(id) {
     $(id).addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
-      save({ [id]: Number(b.dataset.v) });
-      renderSegmented(id);
+      const v = "str" in b.dataset ? b.dataset.v : Number(b.dataset.v);
+      save({ [id]: v });
+      render();
     });
   }
   function renderSegmented(id) {
     for (const b of $(id).querySelectorAll("button")) {
+      const v = "str" in b.dataset ? b.dataset.v : Number(b.dataset.v);
       b.setAttribute("role", "radio");
-      b.setAttribute("aria-checked", String(Number(b.dataset.v) === s[id]));
+      b.setAttribute("aria-checked", String(v === s[id]));
     }
   }
+  function bindCustom(id) {
+    const input = $(id + "Custom");
+    const commit = () => {
+      const v = VK.clampSeconds(input.value, null);
+      if (v === null) {
+        toast("Enter 1 to 3600 seconds");
+        input.value = s[id];
+        return;
+      }
+      if (v !== s[id]) save({ [id]: v }, `Set to ${VK.fmtDuration(v)}`);
+      render();
+    };
+    input.addEventListener("change", commit);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") input.blur();
+    });
+  }
+  function renderCustom(id) {
+    const input = $(id + "Custom");
+    if (document.activeElement !== input) input.value = s[id];
+    const preset = [...$(id).querySelectorAll("button")].some((b) => Number(b.dataset.v) === s[id]);
+    input.parentElement.classList.toggle("active", !preset);
+  }
   bindSegmented("seek");
+  bindSegmented("longSeek");
+  bindSegmented("longSeekMod");
   bindSegmented("volStep");
+  bindCustom("seek");
+  bindCustom("longSeek");
 
   // ---------- shortcuts ----------
   function renderKeys() {
@@ -85,8 +115,8 @@
   }
 
   function labelFor(a) {
-    if (a.id === "back") return `Skip back ${s.seek}s`;
-    if (a.id === "forward") return `Skip forward ${s.seek}s`;
+    if (a.id === "back") return `Skip back ${VK.fmtDuration(s.seek)}`;
+    if (a.id === "forward") return `Skip forward ${VK.fmtDuration(s.seek)}`;
     if (a.id === "volUp") return `Volume up ${s.volStep}%`;
     if (a.id === "volDown") return `Volume down ${s.volStep}%`;
     return a.label;
@@ -216,13 +246,16 @@
     $("showOsd").checked = s.showOsd;
     $("numberKeys").checked = s.numberKeys;
     renderSegmented("seek");
+    renderSegmented("longSeek");
+    renderSegmented("longSeekMod");
     renderSegmented("volStep");
+    renderCustom("seek");
+    renderCustom("longSeek");
+    for (const el of document.querySelectorAll("[data-mod-short]")) el.textContent = VK.modShort(s.longSeekMod);
+    for (const el of document.querySelectorAll("[data-mod-name]")) el.textContent = VK.modName(el.dataset.modName);
     renderKeys();
     renderSites();
   }
-
-  // Keep labels like "Skip back 10s" in step with the skip time.
-  for (const id of ["seek", "volStep"]) $(id).addEventListener("click", () => renderKeys());
 
   // Stay in sync if the popup changes something while this page is open.
   chrome.storage.onChanged.addListener((_c, area) => {

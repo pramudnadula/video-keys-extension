@@ -77,6 +77,50 @@ header p {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.custom {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 10px 0 4px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--chip);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.custom:focus-within {
+  border-color: var(--accent);
+}
+.custom input {
+  width: 54px;
+  height: 28px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: 600 14px system-ui, -apple-system, sans-serif;
+  text-align: right;
+  padding: 0 6px 0 0;
+  outline: none;
+  -moz-appearance: textfield;
+}
+.custom input::-webkit-outer-spin-button,
+.custom input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.custom.active {
+  border-color: var(--accent);
+  background: var(--card);
+  color: var(--accent);
+}
+
 /* shortcut rows */
 .krow {
   display: flex;
