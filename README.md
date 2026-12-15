@@ -5,12 +5,12 @@
 **Keyboard shortcuts for any video on the web: play/pause, skip 10 seconds, volume, mute, speed and fullscreen.**
 
 Many video sites have players with broken, tiny or missing controls, or players buried inside iframes
-where your keyboard does nothing. Video Keys gives every HTML5 video the same YouTube-style shortcuts,
+where your keyboard does nothing. Video Keys gives every HTML5 video the same familiar shortcuts,
 without changing how the page looks.
 
 ## Features
 
-- ⌨️ **YouTube-style shortcuts** on any site with an HTML5 `<video>`
+- ⌨️ **Familiar shortcuts** (Space, K, J, L, arrows, F, M) on any site with an HTML5 `<video>`
 - 🪟 **Works inside iframes**: key presses on the page are passed to the player inside embedded frames, so you don't have to click the player first
 - 💬 **On-screen feedback**: a small message shows what happened ("⏩ +10s 12:34", "🔊 80%")
 - 🖥️ **Fullscreen**, even for players that sit inside an iframe
@@ -56,7 +56,7 @@ Works in Chrome and other Chromium browsers (Edge, Brave, Opera, Arc).
 
 ### Chrome Web Store
 
-Coming soon.
+Coming soon. The listing text, images and a publishing checklist are in [`store/`](store/PUBLISHING.md).
 
 ## How it works
 
@@ -74,6 +74,17 @@ options.html / .css / .js   Settings page
 ui.css                      Shared styles for popup and settings (light + dark)
 background.js               "OFF" badge per tab
 icons/                      Icon source (icon.svg) and PNG sizes
+scripts/build.sh            Builds the Web Store upload zip into dist/
+scripts/make-store-images.sh  Renders store screenshots and promo tiles
+store/                      Listing text, images and publishing checklist
+PRIVACY.md                  Privacy policy
+```
+
+## Build
+
+```bash
+./scripts/build.sh               # dist/video-keys-<version>.zip for the Chrome Web Store
+./scripts/make-store-images.sh   # store/images/*.png (needs Google Chrome)
 ```
 
 ## Customize
@@ -93,7 +104,7 @@ Open the popup and click **Settings** (or right-click the toolbar icon → **Opt
 | `activeTab` | Lets the popup read the current site's name when you open it, so you can turn that site off |
 | Access to all sites (content script) | Videos can be on any site and inside embedded players from other domains |
 
-The extension sends nothing anywhere and collects no data.
+The extension sends nothing anywhere and collects no data. See the [privacy policy](PRIVACY.md).
 
 ## Known limitations
 
