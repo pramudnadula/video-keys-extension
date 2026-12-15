@@ -2,7 +2,8 @@
   "manifest_version": 3,
   "name": "Video Keys",
   "version": "1.1.0",
-  "description": "YouTube-style keyboard shortcuts for any web video: play/pause, skip, volume, speed and fullscreen, even inside iframes.",
+  "description": "Keyboard shortcuts for any web video: play/pause, skip, volume, speed and fullscreen, even in embedded players.",
+  "homepage_url": "https://github.com/pramudnadula/video-keys-extension",
   "permissions": ["storage", "activeTab"],
   "background": { "service_worker": "background.js" },
   "icons": {

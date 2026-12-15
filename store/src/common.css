@@ -1,0 +1,51 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #fff;
+  background:
+    radial-gradient(1200px 700px at 85% 10%, rgba(167,139,250,.55), transparent 60%),
+    radial-gradient(900px 600px at 0% 100%, rgba(99,102,241,.55), transparent 60%),
+    linear-gradient(135deg, #1e1b4b 0%, #3b1d8f 55%, #5b21b6 100%);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.eyebrow { display:flex; align-items:center; gap:12px; font-weight:700; font-size:20px; opacity:.95 }
+.eyebrow img { width:40px; height:40px }
+h1 { font-size: 54px; line-height: 1.05; letter-spacing: -0.025em; margin: 22px 0 18px; font-weight: 800; }
+p.sub { font-size: 21px; line-height: 1.45; color: rgba(255,255,255,.78); margin: 0; }
+.kc {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:46px; height:46px; padding:0 12px; border-radius:11px;
+  background: linear-gradient(#fff, #ecebf7); color:#2e1f6e;
+  box-shadow: 0 4px 0 #b8b2e0, 0 8px 18px rgba(0,0,0,.28);
+  font-weight:800; font-size:18px;
+}
+.player {
+  position:relative; border-radius:18px; overflow:hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.08);
+  background:#000;
+}
+.scene {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 70% 38%, #ffe7a8 0 6%, rgba(255,200,120,.55) 7%, transparent 22%),
+    linear-gradient(#f7a76c 0%, #e86f7a 35%, #6d4aa8 62%, #2b2160 100%);
+}
+.hill { position:absolute; left:-10%; right:-10%; border-radius:50% 50% 0 0; }
+.osd {
+  position:absolute; left:50%; top:46%; transform:translate(-50%,-50%);
+  padding:14px 24px; border-radius:14px; background:rgba(0,0,0,.66);
+  font-weight:700; font-size:30px; white-space:nowrap; backdrop-filter: blur(4px);
+}
+.bar { position:absolute; left:24px; right:24px; bottom:22px; height:6px; border-radius:3px; background:rgba(255,255,255,.3) }
+.bar i { position:absolute; left:0; top:0; bottom:0; width:38%; border-radius:3px; background:#a78bfa }
+.bar b { position:absolute; left:38%; top:50%; width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%; background:#fff }
+.browser {
+  border-radius:14px; overflow:hidden; background:#fff;
+  box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.1);
+}
+.chrome-bar { height:46px; background:#ecebf3; display:flex; align-items:center; gap:8px; padding:0 14px; color:#555; font-size:14px }
+.chrome-bar .dot { width:12px; height:12px; border-radius:50% }
+.chrome-bar .url { flex:1; margin:0 10px; height:28px; border-radius:14px; background:#fff; display:flex; align-items:center; padding:0 14px; color:#666 }
+.chrome-bar img { width:22px; height:22px }

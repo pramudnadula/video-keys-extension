@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+body{width:1280px;height:800px;display:grid;grid-template-columns:430px 1fr;gap:60px;padding:80px 70px 0 80px}
+.left{padding-top:60px}
+ul{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:16px;font-size:20px;color:rgba(255,255,255,.88)}
+ul li::before{content:"✓";display:inline-block;width:30px;color:#c4b5fd;font-weight:800}
+.browser{height:760px;position:relative}
+.page{position:absolute;inset:46px 0 0 0;background:#f4f3f9}
+.page .player{position:absolute;left:36px;top:40px;width:460px;height:260px;border-radius:12px}
+.page .line{position:absolute;left:36px;height:14px;border-radius:7px;background:#dddbe9}
+.popup{position:absolute;right:16px;top:52px;width:320px;height:600px;border:0;border-radius:12px;box-shadow:0 18px 50px rgba(30,20,80,.35);background:#f6f6fb}
+.chrome-bar .ext{outline:2px solid #6d4aed;outline-offset:3px;border-radius:6px}
+</style></head><body>
+<div class="left">
+  <div class="eyebrow"><img src="../../icons/icon128.png">Video Keys</div>
+  <h1>On or off, per site, in one click</h1>
+  <ul>
+    <li>Turn it off just for this site</li>
+    <li>Master switch for every site</li>
+    <li>All your shortcuts at a glance</li>
+    <li>“OFF” badge where it's off</li>
+  </ul>
+</div>
+<div class="browser">
+  <div class="chrome-bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>
+    <span class="url">example.com/watch/episode-1</span><img class="ext" src="../../icons/icon32.png"></div>
+  <div class="page">
+    <div class="player"><div class="scene"></div><div class="hill" style="bottom:-90px;height:180px;background:#2d2268"></div></div>
+    <div class="line" style="top:330px;width:380px"></div>
+    <div class="line" style="top:358px;width:300px"></div>
+    <div class="line" style="top:386px;width:340px"></div>
+  </div>
+  <iframe class="popup" src="../../_shot_popup.html"></iframe>
+</div>
+</body></html>
