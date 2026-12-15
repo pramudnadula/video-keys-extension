@@ -39,13 +39,19 @@
     // Shortcut list
     const list = $("list");
     list.textContent = "";
-    const rows = VK.ACTIONS.map((a) => {
+    // Key lists hold stored key values; strings starting with "=" are shown as written.
+    const rows = [];
+    for (const a of VK.ACTIONS) {
       let label = a.label;
-      if (a.id === "back") label = `Back ${s.seek}s`;
-      if (a.id === "forward") label = `Forward ${s.seek}s`;
-      return [label, s.keys[a.id] || []];
-    });
-    if (s.numberKeys) rows.push(["Jump to 0–90%", ["0–9"]]);
+      if (a.id === "back") label = `Back ${VK.fmtDuration(s.seek)}`;
+      if (a.id === "forward") label = `Forward ${VK.fmtDuration(s.seek)}`;
+      rows.push([label, s.keys[a.id] || []]);
+      if (a.id === "forward" && (s.keys.back.length || s.keys.forward.length)) {
+        const pair = [s.keys.back[0], s.keys.forward[0]].filter(Boolean).map(VK.keyName).join(" ");
+        rows.push([`Long skip ${VK.fmtDuration(s.longSeek)}`, ["=" + VK.modShort(s.longSeekMod) + " +", "=" + pair]]);
+      }
+    }
+    if (s.numberKeys) rows.push(["Jump to 0–90%", ["=0–9"]]);
     for (const [label, keys] of rows) {
       if (!keys.length) continue;
       const row = document.createElement("div");
@@ -57,7 +63,7 @@
       for (const k of keys) {
         const kb = document.createElement("kbd");
         kb.className = "key";
-        kb.textContent = k === "0–9" ? k : VK.keyName(k);
+        kb.textContent = k.startsWith("=") && k.length > 1 ? k.slice(1) : VK.keyName(k);
         ks.appendChild(kb);
       }
       row.append(name, ks);

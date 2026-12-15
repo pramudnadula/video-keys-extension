@@ -15,7 +15,8 @@ without changing how the page looks.
 - 💬 **On-screen feedback**: a small message shows what happened ("⏩ +10s 12:34", "🔊 80%")
 - 🖥️ **Fullscreen**, even for players that sit inside an iframe
 - ✍️ **Stays out of your way** while you type in search boxes and forms
-- ⚙️ **Settings page**: pick the skip time (5–60 s) and volume step, change any shortcut, turn on-screen messages and number keys on or off
+- ⏭️ **Long skip**: hold Option (Mac) or Alt (Windows) with a skip key to jump further, 1 minute by default. You can use Shift instead.
+- ⚙️ **Settings page**: set any skip time and long-skip time (1 s to 1 hour), the volume step, change any shortcut, turn on-screen messages and number keys on or off
 - 🧩 **Toolbar popup**: turn it off for the current site or everywhere, and see your shortcuts at a glance
 - 🚫 **Per-site off switch**: keep sites like YouTube on their own shortcuts (an "OFF" badge shows where it's off)
 - ☁️ **Settings sync** across your Chrome browsers when you're signed in
@@ -31,6 +32,7 @@ These are the defaults. Every shortcut can be changed in **Settings**.
 | `Space` or `K` | Play / pause |
 | `→` or `L` | Skip forward (10 s by default) |
 | `←` or `J` | Skip back (10 s by default) |
+| `Option ⌥` + `←`/`→` (Mac) · `Alt` + `←`/`→` (Windows, Linux) | Long skip back / forward (1 minute by default) |
 | `↑` / `↓` | Volume up / down (10% by default) |
 | `M` | Mute / unmute |
 | `F` | Fullscreen on / off (`Esc` also exits) |
@@ -91,7 +93,9 @@ PRIVACY.md                  Privacy policy
 
 Open the popup and click **Settings** (or right-click the toolbar icon → **Options**) to:
 
-- choose the skip time and volume step
+- choose the skip time and long-skip time: pick a preset or type any number of seconds (1–3600)
+- choose the long-skip key: Option/Alt or Shift
+- choose the volume step
 - add, remove or move shortcut keys (click **+**, then press a key)
 - turn on-screen messages and the 0–9 jump keys on or off
 - manage the sites where Video Keys stays off
@@ -109,6 +113,7 @@ The extension sends nothing anywhere and collects no data. See the [privacy poli
 ## Known limitations
 
 - Players drawn on a `<canvas>`, or videos inside closed shadow DOM, can't be detected.
+- On Windows and Linux, Alt + ← / → is also the browser's Back / Forward shortcut. Video Keys only takes it over on pages with a video; switch the long-skip key to Shift if you prefer.
 - Sites that use the same keys for their own shortcuts are overridden while Video Keys is on. Turn Video Keys off for that site from the popup.
 
 ## Contributing

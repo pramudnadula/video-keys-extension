@@ -32,11 +32,46 @@
         <div class="row">
           <div>
             <div class="label">Skip time</div>
-            <div class="muted">How far the skip forward / back keys jump.</div>
+            <div class="muted">How far the skip keys jump. Pick one or type any number of seconds.</div>
           </div>
-          <div class="segmented" id="seek" role="radiogroup" aria-label="Skip time">
-            <button data-v="5">5s</button><button data-v="10">10s</button><button data-v="15">15s</button
-            ><button data-v="30">30s</button><button data-v="60">60s</button>
+          <div class="pick">
+            <div class="segmented" id="seek" role="radiogroup" aria-label="Skip time">
+              <button data-v="5">5s</button><button data-v="10">10s</button><button data-v="15">15s</button
+              ><button data-v="30">30s</button>
+            </div>
+            <label class="custom" title="Custom skip time in seconds"
+              ><input type="number" id="seekCustom" min="1" max="3600" step="1" inputmode="numeric" /><span>sec</span></label
+            >
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <div class="label">Long skip</div>
+            <div class="muted">
+              Hold <span class="key" data-mod-short></span> with a skip key (<span class="key">←</span>
+              <span class="key">→</span>) to jump further.
+            </div>
+          </div>
+          <div class="pick">
+            <div class="segmented" id="longSeek" role="radiogroup" aria-label="Long skip time">
+              <button data-v="30">30s</button><button data-v="60">1m</button><button data-v="120">2m</button
+              ><button data-v="300">5m</button>
+            </div>
+            <label class="custom" title="Custom long skip time in seconds"
+              ><input type="number" id="longSeekCustom" min="1" max="3600" step="1" inputmode="numeric" /><span>sec</span></label
+            >
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <div class="label">Long skip key</div>
+            <div class="muted">The key to hold for a long skip. Works the same on Mac and Windows.</div>
+          </div>
+          <div class="segmented" id="longSeekMod" role="radiogroup" aria-label="Long skip key">
+            <button data-v="alt" data-str data-mod-name="alt"></button
+            ><button data-v="shift" data-str data-mod-name="shift"></button>
           </div>
         </div>
 
