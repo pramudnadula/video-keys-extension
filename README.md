@@ -1,3 +1,5 @@
+<p align="center"><img src="icons/icon128.png" width="96" height="96" alt="Video Keys icon"></p>
+
 # Video Keys
 
 **Keyboard shortcuts for any video on the web: play/pause, skip 10 seconds, volume, mute, speed and fullscreen.**
@@ -13,17 +15,23 @@ without changing how the page looks.
 - 💬 **On-screen feedback**: a small message shows what happened ("⏩ +10s 12:34", "🔊 80%")
 - 🖥️ **Fullscreen**, even for players that sit inside an iframe
 - ✍️ **Stays out of your way** while you type in search boxes and forms
-- 🔘 **One-click on/off** from the toolbar icon (the badge shows ON / OFF)
+- ⚙️ **Settings page**: pick the skip time (5–60 s) and volume step, change any shortcut, turn on-screen messages and number keys on or off
+- 🧩 **Toolbar popup**: turn it off for the current site or everywhere, and see your shortcuts at a glance
+- 🚫 **Per-site off switch**: keep sites like YouTube on their own shortcuts (an "OFF" badge shows where it's off)
+- ☁️ **Settings sync** across your Chrome browsers when you're signed in
+- 🌗 **Light and dark mode**
 - 🔒 **Private**: no tracking, no network requests, no data collected
 
 ## Keyboard shortcuts
 
+These are the defaults. Every shortcut can be changed in **Settings**.
+
 | Key | Action |
 |---|---|
 | `Space` or `K` | Play / pause |
-| `→` or `L` | Forward 10 seconds |
-| `←` or `J` | Back 10 seconds |
-| `↑` / `↓` | Volume up / down 10% |
+| `→` or `L` | Skip forward (10 s by default) |
+| `←` or `J` | Skip back (10 s by default) |
+| `↑` / `↓` | Volume up / down (10% by default) |
 | `M` | Mute / unmute |
 | `F` | Fullscreen on / off (`Esc` also exits) |
 | `]` or `>` | Faster (+0.25x) |
@@ -42,7 +50,7 @@ without changing how the page looks.
 2. Open `chrome://extensions` in Chrome.
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and select the `video-keys-extension` folder.
-5. Pin **Video Keys** to the toolbar. Click the icon to turn it on or off.
+5. Pin **Video Keys** to the toolbar. Click the icon to open the popup, and **Settings** for more options.
 
 Works in Chrome and other Chromium browsers (Edge, Brave, Opera, Arc).
 
@@ -54,31 +62,35 @@ Coming soon.
 
 - `content.js` runs in every frame of the page. When you press a shortcut, the frame that receives the key controls its own video, or passes the command down to its iframes until the frame holding the video handles it.
 - Browsers only allow fullscreen right after a user action, so the frame that got the key press puts the player's iframe into fullscreen, and the player inside is stretched to fill the screen.
-- `background.js` only handles the toolbar on/off switch and badge.
+- Settings live in `chrome.storage.sync`. Every frame reloads them as soon as they change, so there's no need to refresh the page after changing a setting.
+- `background.js` only sets the "OFF" badge on tabs where the extension is switched off.
 
 ```
-manifest.json   Extension manifest (Manifest V3)
-background.js   Toolbar on/off toggle and badge
-content.js      Shortcuts, video detection, iframe relay, on-screen messages
-content.css     On-screen message and fullscreen styles
+manifest.json               Extension manifest (Manifest V3)
+shared.js                   Default settings, shortcut list, load/save helpers
+content.js / content.css    Shortcuts, video detection, iframe relay, on-screen messages
+popup.html / .css / .js     Toolbar popup
+options.html / .css / .js   Settings page
+ui.css                      Shared styles for popup and settings (light + dark)
+background.js               "OFF" badge per tab
+icons/                      Icon source (icon.svg) and PNG sizes
 ```
 
 ## Customize
 
-Change the step sizes at the top of `content.js`:
+Open the popup and click **Settings** (or right-click the toolbar icon → **Options**) to:
 
-```js
-const SEEK = 10; // seconds per skip
-const VOL = 0.1; // 10% volume per step
-```
-
-Then press reload ↻ on the extension card in `chrome://extensions` and refresh the video page.
+- choose the skip time and volume step
+- add, remove or move shortcut keys (click **+**, then press a key)
+- turn on-screen messages and the 0–9 jump keys on or off
+- manage the sites where Video Keys stays off
 
 ## Permissions
 
 | Permission | Why |
 |---|---|
-| `storage` | Remembers whether the extension is on or off |
+| `storage` | Saves your settings (synced across your browsers by Chrome) |
+| `activeTab` | Lets the popup read the current site's name when you open it, so you can turn that site off |
 | Access to all sites (content script) | Videos can be on any site and inside embedded players from other domains |
 
 The extension sends nothing anywhere and collects no data.
@@ -86,7 +98,7 @@ The extension sends nothing anywhere and collects no data.
 ## Known limitations
 
 - Players drawn on a `<canvas>`, or videos inside closed shadow DOM, can't be detected.
-- Sites that use the same keys for their own shortcuts are overridden while Video Keys is on. Click the toolbar icon to turn it off.
+- Sites that use the same keys for their own shortcuts are overridden while Video Keys is on. Turn Video Keys off for that site from the popup.
 
 ## Contributing
 

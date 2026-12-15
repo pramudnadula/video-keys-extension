@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Video Keys</title>
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="brand">
+      <img src="icons/icon128.png" alt="" />
+      <div class="name">Video Keys</div>
+      <span id="status" class="status"></span>
+    </header>
+
+    <section class="card toggles">
+      <div class="trow">
+        <div>
+          <div class="label">On this site</div>
+          <div class="muted host" id="host">—</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="siteOn" /><span></span></label>
+      </div>
+      <div class="trow">
+        <div>
+          <div class="label">All sites</div>
+          <div class="muted">Master switch</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="allOn" /><span></span></label>
+      </div>
+    </section>
+
+    <p class="note muted" id="note" hidden></p>
+
+    <section class="card shortcuts">
+      <h3>Shortcuts</h3>
+      <div id="list"></div>
+    </section>
+
+    <footer>
+      <button class="btn primary" id="openSettings">Settings</button>
+      <span class="muted small">Refresh the video page if keys don't respond.</span>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
