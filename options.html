@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video Keys settings</title>
+    <link rel="icon" href="icons/icon32.png" />
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <header class="brand">
+        <img src="icons/icon128.png" alt="" />
+        <div>
+          <h1>Video Keys</h1>
+          <p class="muted">Keyboard shortcuts for any video on the web. Changes save automatically.</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>General</h2>
+
+        <div class="row">
+          <div>
+            <div class="label">Turn on everywhere</div>
+            <div class="muted">Master switch. You can also turn single sites off from the toolbar popup.</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="enabled" /><span></span></label>
+        </div>
+
+        <div class="row">
+          <div>
+            <div class="label">Skip time</div>
+            <div class="muted">How far the skip forward / back keys jump.</div>
+          </div>
+          <div class="segmented" id="seek" role="radiogroup" aria-label="Skip time">
+            <button data-v="5">5s</button><button data-v="10">10s</button><button data-v="15">15s</button
+            ><button data-v="30">30s</button><button data-v="60">60s</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <div class="label">Volume step</div>
+            <div class="muted">How much each volume key changes the volume.</div>
+          </div>
+          <div class="segmented" id="volStep" role="radiogroup" aria-label="Volume step">
+            <button data-v="5">5%</button><button data-v="10">10%</button><button data-v="20">20%</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <div class="label">On-screen messages</div>
+            <div class="muted">Show a short message on the video, like “⏩ +10s” or “🔊 80%”.</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="showOsd" /><span></span></label>
+        </div>
+
+        <div class="row">
+          <div>
+            <div class="label">Number keys jump</div>
+            <div class="muted"><span class="key">0</span>–<span class="key">9</span> jump to 0%–90% of the video.</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="numberKeys" /><span></span></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="head">
+          <h2>Shortcuts</h2>
+          <button class="btn" id="resetKeys">Reset shortcuts</button>
+        </div>
+        <p class="muted hint">Click <b>+</b> and press a key to add it. Click a key to remove it.</p>
+        <div id="keys"></div>
+      </section>
+
+      <section class="card">
+        <h2>Sites where it's off</h2>
+        <p class="muted hint">Video Keys does nothing on these sites. Turn sites off from the toolbar popup, or add one here.</p>
+        <ul id="sites"></ul>
+        <form id="addSite" class="add-site">
+          <input id="siteInput" type="text" placeholder="e.g. youtube.com" autocomplete="off" spellcheck="false" />
+          <button class="btn" type="submit">Add</button>
+        </form>
+      </section>
+
+      <footer>
+        <button class="btn danger" id="resetAll">Reset all settings</button>
+        <a href="https://github.com/pramudnadula/video-keys-extension" target="_blank" rel="noopener" class="muted"
+          >Source on GitHub</a
+        >
+      </footer>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script src="shared.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

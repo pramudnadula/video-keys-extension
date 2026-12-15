@@ -1,15 +1,29 @@
 {
   "manifest_version": 3,
   "name": "Video Keys",
-  "version": "1.0.0",
-  "description": "Keyboard controls for any web video: play/pause, seek ±10s, volume, mute, speed, fullscreen.",
-  "permissions": ["storage"],
+  "version": "1.1.0",
+  "description": "YouTube-style keyboard shortcuts for any web video: play/pause, skip, volume, speed and fullscreen, even inside iframes.",
+  "permissions": ["storage", "activeTab"],
   "background": { "service_worker": "background.js" },
-  "action": { "default_title": "Video Keys: click to turn ON/OFF" },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Video Keys",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["content.js"],
+      "js": ["shared.js", "content.js"],
       "css": ["content.css"],
       "all_frames": true,
       "match_about_blank": true,

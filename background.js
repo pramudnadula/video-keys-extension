@@ -1,19 +1,18 @@
-// Toolbar click turns the keyboard controls ON / OFF everywhere.
-async function showBadge(enabled) {
-  await chrome.action.setBadgeText({ text: enabled ? "ON" : "OFF" });
-  await chrome.action.setBadgeBackgroundColor({ color: enabled ? "#16a34a" : "#6b7280" });
+// Shows an "OFF" badge on tabs where Video Keys is switched off.
+// Each page's top frame reports its state (see content.js), so no "tabs" permission is needed.
+
+function setBadge(tabId, on) {
+  chrome.action.setBadgeText({ tabId, text: on ? "" : "OFF" });
+  chrome.action.setBadgeBackgroundColor({ tabId, color: "#6b7280" });
 }
 
-async function getEnabled() {
-  const { enabled } = await chrome.storage.local.get({ enabled: true });
-  return enabled;
-}
+chrome.runtime.onMessage.addListener((msg, sender) => {
+  if (msg && msg.type === "vk-state" && sender.tab && sender.frameId === 0) {
+    setBadge(sender.tab.id, msg.on);
+  }
+});
 
-chrome.runtime.onInstalled.addListener(async () => showBadge(await getEnabled()));
-chrome.runtime.onStartup.addListener(async () => showBadge(await getEnabled()));
-
-chrome.action.onClicked.addListener(async () => {
-  const enabled = !(await getEnabled());
-  await chrome.storage.local.set({ enabled });
-  await showBadge(enabled);
+// Open the settings page once after a fresh install so people see the shortcuts.
+chrome.runtime.onInstalled.addListener((details) => {
+  if (details.reason === "install") chrome.runtime.openOptionsPage();
 });

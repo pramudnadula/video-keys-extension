@@ -1,0 +1,91 @@
+body {
+  width: 320px;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+.brand .status {
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.status.on {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.status.off {
+  background: var(--chip);
+  color: var(--muted);
+}
+
+.toggles {
+  padding: 4px 14px;
+}
+.trow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+}
+.trow + .trow {
+  border-top: 1px solid var(--line);
+}
+.label {
+  font-weight: 600;
+}
+.trow .muted {
+  font-size: 12px;
+}
+.host {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note {
+  margin: -4px 2px 0;
+  font-size: 12px;
+}
+
+.shortcuts {
+  padding: 12px 14px 8px;
+}
+.shortcuts h3 {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.srow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 13px;
+}
+.srow .keys {
+  display: flex;
+  gap: 4px;
+}
+.srow .key {
+  height: 22px;
+  min-width: 22px;
+  padding: 0 6px;
+  font-size: 11px;
+}
+.shortcuts.off {
+  opacity: 0.5;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.small {
+  font-size: 11px;
+  line-height: 1.3;
+}

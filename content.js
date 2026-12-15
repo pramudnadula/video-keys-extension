@@ -7,13 +7,42 @@
   window.__vkcLoaded = true;
 
   const TAG = "__videoKeys";
-  const SEEK = 10; // seconds
-  const VOL = 0.1; // 10%
+  let settings = VK.DEFAULTS;
+  let keyMap = new Map(); // normalized key -> action id
   let enabled = true;
 
-  chrome.storage.local.get({ enabled: true }, (r) => (enabled = r.enabled));
-  chrome.storage.onChanged.addListener((c) => {
-    if (c.enabled) enabled = c.enabled.newValue;
+  // The site's hostname, even from inside an iframe from another domain.
+  const topHost = (() => {
+    if (window === window.top) return location.hostname;
+    const a = location.ancestorOrigins;
+    try {
+      return a && a.length ? new URL(a[a.length - 1]).hostname : "";
+    } catch (_) {
+      return "";
+    }
+  })();
+
+  function apply(s) {
+    settings = s;
+    keyMap = new Map();
+    for (const [action, keys] of Object.entries(s.keys)) {
+      for (const k of keys) keyMap.set(VK.normKey(k), action);
+    }
+    enabled = VK.siteOn(s, topHost);
+    // The top frame tells the toolbar icon whether it's on for this tab.
+    if (window === window.top) {
+      try {
+        chrome.runtime.sendMessage({ type: "vk-state", on: enabled }, () => void chrome.runtime.lastError);
+      } catch (_) {}
+    }
+  }
+
+  VK.load().then(apply);
+  chrome.storage.onChanged.addListener((_c, area) => {
+    if (area === "sync") VK.load().then(apply);
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && window === window.top) apply(settings);
   });
 
   // ---------- find the video ----------
@@ -53,6 +82,7 @@
   let osd = null;
   let osdTimer = 0;
   function show(v, text) {
+    if (!settings.showOsd) return;
     const host = document.fullscreenElement || document.body || document.documentElement;
     if (!osd) {
       osd = document.createElement("div");
@@ -207,8 +237,9 @@
       // Must happen right now, while the key press still counts as a user action.
       const f = biggestFrame();
       if (f) {
-        f.requestFullscreen().catch(() => {});
-        f.contentWindow.postMessage({ [TAG]: "pseudo", on: true }, "*");
+        f.requestFullscreen()
+          .then(() => f.contentWindow.postMessage({ [TAG]: "pseudo", on: true }, "*"))
+          .catch(() => {});
       }
       return;
     }
@@ -260,39 +291,31 @@
   }
 
   function keyToCommand(e) {
-    switch (e.key) {
-      case " ":
-      case "k":
-      case "K":
+    const seek = settings.seek;
+    const vol = settings.volStep / 100;
+    switch (keyMap.get(VK.normKey(e.key))) {
+      case "toggle":
         return ["toggle"];
-      case "ArrowRight":
-      case "l":
-      case "L":
-        return ["seek", SEEK];
-      case "ArrowLeft":
-      case "j":
-      case "J":
-        return ["seek", -SEEK];
-      case "ArrowUp":
-        return ["volume", VOL];
-      case "ArrowDown":
-        return ["volume", -VOL];
-      case "m":
-      case "M":
+      case "forward":
+        return ["seek", seek];
+      case "back":
+        return ["seek", -seek];
+      case "volUp":
+        return ["volume", vol];
+      case "volDown":
+        return ["volume", -vol];
+      case "mute":
         return ["mute"];
-      case "f":
-      case "F":
+      case "fullscreen":
         return ["fullscreen"];
-      case ">":
-      case "]":
+      case "faster":
         return ["speed", 0.25];
-      case "<":
-      case "[":
+      case "slower":
         return ["speed", -0.25];
-      case "=":
+      case "normalSpeed":
         return ["speed", 0];
     }
-    if (/^[0-9]$/.test(e.key)) return ["percent", Number(e.key) * 10];
+    if (settings.numberKeys && /^[0-9]$/.test(e.key)) return ["percent", Number(e.key) * 10];
     return null;
   }
 
