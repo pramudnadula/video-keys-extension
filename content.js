@@ -121,7 +121,7 @@
       case "seek": {
         const end = isFinite(v.duration) ? v.duration : Infinity;
         v.currentTime = Math.min(end, Math.max(0, v.currentTime + arg));
-        show(v, `${arg > 0 ? "⏩ +" : "⏪ "}${arg}s   ${fmt(v.currentTime)}`);
+        show(v, `${arg > 0 ? "⏩ +" : "⏪ −"}${VK.fmtDuration(Math.abs(arg))}   ${fmt(v.currentTime)}`);
         break;
       }
       case "percent":
@@ -290,10 +290,30 @@
     return false;
   }
 
+  // The key without modifiers. Option/Alt + letter types a symbol on Mac (Option+L is "¬"),
+  // so for letters and digits use the physical key instead.
+  function baseKey(e) {
+    if (e.altKey && e.code) {
+      if (e.code.startsWith("Key")) return e.code.slice(3).toLowerCase();
+      if (e.code.startsWith("Digit")) return e.code.slice(5);
+    }
+    return VK.normKey(e.key);
+  }
+
   function keyToCommand(e) {
+    if (e.ctrlKey || e.metaKey) return null; // leave Ctrl / ⌘ shortcuts to the browser
+    const action = keyMap.get(baseKey(e));
+
+    // Long skip: modifier + a skip key (⌥/Alt or Shift, chosen in settings).
+    const longMod = settings.longSeekMod === "shift" ? e.shiftKey && !e.altKey : e.altKey && !e.shiftKey;
+    if (longMod && (action === "forward" || action === "back")) {
+      return ["seek", action === "forward" ? settings.longSeek : -settings.longSeek];
+    }
+    if (e.altKey) return null; // other Alt combos stay with the page / browser
+
     const seek = settings.seek;
     const vol = settings.volStep / 100;
-    switch (keyMap.get(VK.normKey(e.key))) {
+    switch (action) {
       case "toggle":
         return ["toggle"];
       case "forward":
@@ -322,7 +342,7 @@
   window.addEventListener(
     "keydown",
     (e) => {
-      if (!enabled || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!enabled) return;
       if (isTyping(e.target) || isTyping(document.activeElement)) return;
       const c = keyToCommand(e);
       if (!c) return;
@@ -337,7 +357,7 @@
 
   // Swallow the matching keyup/keypress so the site's own player doesn't act twice.
   const swallow = (e) => {
-    if (!enabled || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!enabled) return;
     if (isTyping(e.target) || isTyping(document.activeElement)) return;
     if (keyToCommand(e) && mayHaveVideo()) {
       e.preventDefault();
