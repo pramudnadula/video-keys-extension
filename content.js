@@ -196,11 +196,9 @@
       return;
     }
     if (btn) {
+      // The site goes fullscreen its own way. No second request on top of it:
+      // that is what made YouTube go "fullscreen over fullscreen".
       btn.click();
-      // If the site's button didn't do it (some need a real pointer click), fall back.
-      setTimeout(() => {
-        if (!document.fullscreenElement) requestBoxFullscreen(v);
-      }, 250);
       return;
     }
     requestBoxFullscreen(v);
