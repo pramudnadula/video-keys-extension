@@ -14,19 +14,23 @@
   } catch (_) {}
 
   function render() {
-    const siteDisabled = host && s.disabledSites.includes(host);
+    const builtin = VK.builtinOff(host);
+    const siteDisabled = !!builtin || (host && s.disabledSites.includes(host));
     const on = supported && s.enabled && !siteDisabled;
 
     $("host").textContent = supported ? host || "Local file" : "Not available on this page";
     $("siteOn").checked = supported && !siteDisabled;
-    $("siteOn").disabled = !supported || !host || !s.enabled;
+    $("siteOn").disabled = !supported || !host || !s.enabled || !!builtin;
     $("allOn").checked = s.enabled;
 
     $("status").textContent = on ? "ON" : "OFF";
     $("status").className = "status " + (on ? "on" : "off");
 
     const note = $("note");
-    if (!supported) {
+    if (builtin) {
+      note.hidden = false;
+      note.textContent = builtin.reason;
+    } else if (!supported) {
       note.hidden = false;
       note.textContent = "Chrome doesn't let extensions run on its own pages (like chrome:// and the Web Store).";
     } else if (!s.enabled) {

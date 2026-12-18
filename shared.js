@@ -96,7 +96,21 @@ const VK = (() => {
     return new Promise((resolve) => chrome.storage.sync.set(patch, resolve));
   }
 
+  // Sites where Video Keys always stays out of the way, and why.
+  const BUILTIN_OFF = [
+    {
+      domain: "netflix.com",
+      reason:
+        "Netflix has its own shortcuts (Space, ← →, ↑ ↓, F, M). Its player shows an error when another tool skips the video, so Video Keys stays off here.",
+    },
+  ];
+  function builtinOff(host) {
+    if (!host) return null;
+    return BUILTIN_OFF.find((b) => host === b.domain || host.endsWith("." + b.domain)) || null;
+  }
+
   function siteOn(settings, host) {
+    if (builtinOff(host)) return false;
     return settings.enabled && !(host && settings.disabledSites.includes(host));
   }
 
@@ -109,6 +123,7 @@ const VK = (() => {
     load,
     save,
     siteOn,
+    builtinOff,
     clampSeconds,
     fmtDuration,
     isMac,

@@ -71,11 +71,44 @@
     let p = v.parentElement;
     while (p && p !== document.body && p !== document.documentElement) {
       const r = p.getBoundingClientRect();
-      if (Math.abs(r.width - vr.width) > 4 || Math.abs(r.height - vr.height) > 4) break;
-      el = p;
+      // Wrappers with no size (YouTube's video container is 0px tall) don't count: look past them.
+      const collapsed = r.width < 2 || r.height < 2;
+      if (!collapsed) {
+        if (Math.abs(r.width - vr.width) > 4 || Math.abs(r.height - vr.height) > 4) break;
+        el = p;
+      }
       p = p.parentElement;
     }
     return el;
+  }
+
+  // The player's own fullscreen button, if it has one. Pressing it keeps the site's
+  // controls and layout (YouTube, video.js, JW Player, Plyr and many custom players).
+  const FS_BUTTONS = [
+    ".ytp-fullscreen-button",
+    ".vjs-fullscreen-control",
+    ".jw-icon-fullscreen",
+    "[data-plyr='fullscreen']",
+    ".fp-fullscreen",
+    "button[aria-label*='full screen' i]",
+    "button[aria-label*='fullscreen' i]",
+    "button[title*='full screen' i]",
+    "button[title*='fullscreen' i]",
+    "[role='button'][aria-label*='full screen' i]",
+    "[role='button'][aria-label*='fullscreen' i]",
+  ].join(",");
+
+  function fullscreenButton(v) {
+    const box = playerBox(v);
+    // Look in the player box, then a couple of levels up (controls often sit beside the video).
+    let scope = box;
+    for (let i = 0; i < 3 && scope; i++) {
+      const b = scope.querySelector(FS_BUTTONS);
+      if (b) return b;
+      if (scope.parentElement === document.body) break;
+      scope = scope.parentElement;
+    }
+    return null;
   }
 
   // ---------- on-screen message ----------
@@ -150,8 +183,11 @@
 
   // ---------- fullscreen ----------
   function toggleFullscreenHere(v) {
+    const btn = fullscreenButton(v);
     if (document.fullscreenElement) {
-      document.exitFullscreen().catch(() => {});
+      // Let the site leave fullscreen itself if it went fullscreen with its own button.
+      if (btn && document.fullscreenElement.contains(btn)) btn.click();
+      else document.exitFullscreen().catch(() => {});
       return;
     }
     // A parent page has this iframe fullscreen: ask it to leave fullscreen.
@@ -159,6 +195,16 @@
       window.parent.postMessage({ [TAG]: "exit-fs" }, "*");
       return;
     }
+    if (btn) {
+      // The site goes fullscreen its own way. No second request on top of it:
+      // that is what made YouTube go "fullscreen over fullscreen".
+      btn.click();
+      return;
+    }
+    requestBoxFullscreen(v);
+  }
+
+  function requestBoxFullscreen(v) {
     playerBox(v)
       .requestFullscreen()
       .catch(() => {

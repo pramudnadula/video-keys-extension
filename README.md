@@ -13,7 +13,7 @@ without changing how the page looks.
 - ⌨️ **Familiar shortcuts** (Space, K, J, L, arrows, F, M) on any site with an HTML5 `<video>`
 - 🪟 **Works inside iframes**: key presses on the page are passed to the player inside embedded frames, so you don't have to click the player first
 - 💬 **On-screen feedback**: a small message shows what happened ("⏩ +10s 12:34", "🔊 80%")
-- 🖥️ **Fullscreen**, even for players that sit inside an iframe
+- 🖥️ **Fullscreen** that presses the player's own fullscreen button when it has one (so YouTube and similar players keep their controls), and works for players inside iframes
 - ✍️ **Stays out of your way** while you type in search boxes and forms
 - ⏭️ **Long skip**: hold Option (Mac) or Alt (Windows) with a skip key to jump further, 1 minute by default. You can use Shift instead.
 - ⚙️ **Settings page**: set any skip time and long-skip time (1 s to 1 hour), the volume step, change any shortcut, turn on-screen messages and number keys on or off
@@ -111,6 +111,8 @@ Open the popup and click **Settings** (or right-click the toolbar icon → **Opt
 The extension sends nothing anywhere and collects no data. See the [privacy policy](PRIVACY.md).
 
 ## Known limitations
+
+- **Netflix:** Video Keys always stays off on Netflix. Netflix's player shows an error when anything outside Netflix changes the playback position, and Netflix already has the same shortcuts (Space, ← →, ↑ ↓, F, M).
 
 - Players drawn on a `<canvas>`, or videos inside closed shadow DOM, can't be detected.
 - On Windows and Linux, Alt + ← / → is also the browser's Back / Forward shortcut. Video Keys only takes it over on pages with a video; switch the long-skip key to Shift if you prefer.
