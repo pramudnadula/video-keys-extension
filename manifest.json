@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Video Keys",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Keyboard shortcuts for any web video: play/pause, skip, volume, speed and fullscreen, even in embedded players.",
   "homepage_url": "https://github.com/pramudnadula/video-keys-extension",
   "permissions": ["storage", "activeTab"],
